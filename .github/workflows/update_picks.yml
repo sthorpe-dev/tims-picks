@@ -3,7 +3,7 @@ name: Update Tims Hockey Challenge Picks
 on:
   schedule:
     # Runs daily at 7:30 AM EST (UTC = EST + 5)
-    - cron: '30 12 * * *'
+    - cron: '15 5 * * *'
   workflow_dispatch: # Lets you trigger a manual refresh anytime from your phone
 
 permissions:
