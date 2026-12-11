@@ -41,9 +41,3 @@ The pipeline combines five live data streams on every run:
 3. **MoneyPuck Advanced Stats:** Individual Expected Goals (`ixG`), High-Danger Shots, 5-on-4 Power Play `TOI` and `ixG`, team 5v5 `xGA/60`, 4v5 Penalty Kill `xGA/60`, and goalie Goals Saved Above Expected (`GSAx/60`).
 4. **DailyFaceoff:** Projected and confirmed starting goalies for tonight's slate.
 5. **The Odds API *(Optional)*:** US sportsbook consensus for `player_goal_scorer_anytime` and `player_shots_on_goal` props.
-
----
-
-## 🧠 How the Ranking Model Works
-
-Because the Tim
