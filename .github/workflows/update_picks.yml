@@ -1,0 +1,55 @@
+name: Update Tims Hockey Challenge Picks
+
+on:
+  schedule:
+    # Runs daily at 9:30 AM, 5:30 PM, and 7:15 PM EST (UTC = EST + 5)
+    - cron: '30 14 * * *'
+    - cron: '30 22 * * *'
+    - cron: '15 0 * * *'
+  workflow_dispatch: # Lets you trigger a manual refresh anytime from your phone
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies & Chromium
+        run: |
+          pip install requests pandas beautifulsoup4 lxml rapidfuzz playwright nest_asyncio
+          playwright install --with-deps chromium
+
+      - name: Generate today's mobile picks page
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python generate_picks.py
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload HTML artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: './public'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
